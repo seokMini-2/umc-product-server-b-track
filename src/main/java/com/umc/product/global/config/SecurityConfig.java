@@ -52,6 +52,14 @@ public class SecurityConfig {
             "/webjars/**"
     };
 
+    // 인증 없이 조회 가능한 Organization 도메인 API 경로
+    private static final String[] ORGANIZATION_API_PATHS = {
+            "/api/generations/**",
+            "/api/branches/**",
+            "/api/schools/**",
+            "/api/study-groups/**"
+    };
+
     /**
      * Swagger용 SecurityFilterChain (dev 프로필에서만 활성화)
      * - HTTP Basic 인증 적용
@@ -90,6 +98,8 @@ public class SecurityConfig {
                         .requestMatchers("/actuator/**").permitAll()
                         // Swagger API
                         .requestMatchers(SWAGGER_PATHS).permitAll()
+                        // Organization 도메인 조회 API (인증 불필요)
+                        .requestMatchers(ORGANIZATION_API_PATHS).permitAll()
                         .anyRequest().access(customAuthorizationManager)  // 커스텀 매니저 사용
                 )
                 // Spring 기본 로그인 필터 동작 전에 JWT 동작
